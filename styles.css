@@ -18,6 +18,9 @@
 * { box-sizing: border-box; }
 body, h1, h2, h3, p, ul, ol { margin: 0; }
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
   background: var(--papier);
   color: var(--text);
   font: 1.0625rem/1.6 Arial, Helvetica, sans-serif;
@@ -94,6 +97,12 @@ h2 + p, p + p { margin-top: 1rem; }
 nav { gap: clamp(1.5rem, 3vw, 3.25rem); color: #f7efdf; }
 nav a { padding-block: .5em; }
 nav a:hover, .marke:hover { color: var(--gold); }
+nav [aria-current="page"] {
+  color: var(--gold);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: .4em;
+}
 .intro {
   padding-block: clamp(3rem, 4.5vw, 5rem) clamp(3.75rem, 4vw, 5rem);
 }
@@ -152,18 +161,29 @@ h1 {
 .punkt { color: var(--gold); }
 
 /* Leistungen */
+.einstieg {
+  max-width: 34em;
+  margin-inline: auto;
+  padding-top: clamp(1.75rem, 3vw, 3rem);
+  font: clamp(1.375rem, 1.9vw, 1.875rem)/1.4 var(--serif);
+  color: var(--tinte);
+  text-align: center;
+  text-wrap: balance;
+}
 .karten {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(1rem, 1.85vw, 2rem);
   padding-top: clamp(2rem, 3.3vw, 3.75rem);
 }
-.karten article {
-  text-align: center;
+.karten article, .musterkarte {
   background: #fbf8f1;
-  padding: 1.875rem clamp(1rem, 1.8vw, 2rem) 2rem;
   border: 1px solid var(--linie);
   border-radius: 8px;
+}
+.karten article {
+  text-align: center;
+  padding: 1.875rem clamp(1rem, 1.8vw, 2rem) 2rem;
 }
 .motiv { display: block; width: clamp(4.5rem, 6.1vw, 6rem); aspect-ratio: 1; margin: 0 auto 1rem; }
 .karten h2 { font-size: clamp(1.625rem, 2vw, 2rem); }
@@ -200,8 +220,8 @@ h1 {
   counter-reset: schritt;
 }
 .ablauf li { counter-increment: schritt; }
-.ablauf li::before {
-  content: counter(schritt);
+.ablauf li::before { content: counter(schritt); }
+.ablauf li::before, .nummer {
   display: grid;
   place-items: center;
   width: 2.5rem;
@@ -222,19 +242,95 @@ h1 {
   font-weight: 700;
   border-bottom: 3px solid var(--gold);
 }
-footer { background: var(--nacht); color: #d6ddea; padding-block: 3.25rem; }
-.fuss {
+/* Unterseiten */
+.seitenkopf { color: var(--hell); background: var(--nacht); }
+.titelband {
+  padding-block: clamp(2rem, 3.5vw, 4rem);
+  background: url("nachthimmel.svg") 15% bottom / max(100%, 50rem) 100% no-repeat;
+}
+.titelband h1 { max-width: none; font-size: clamp(2.375rem, 4.1vw, 3.75rem); }
+.titelband h1 + p { margin-top: .75rem; font-size: 1.125rem; }
+.muster {
+  font-size: .875rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  color: #805312;
+}
+.titelband .muster { margin-bottom: .5rem; color: var(--gold); }
+.schritt, .rechtliches {
   display: grid;
-  grid-template-columns: 1fr 1.25fr 2fr;
-  gap: 5%;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 6%;
+  align-items: start;
+}
+.schritt { padding-block: clamp(2rem, 4vw, 4rem); }
+.schritt + .schritt, .aktionen { border-top: 1px solid var(--linie); }
+.schritt h2 { font-size: clamp(1.875rem, 2.6vw, 2.5rem); text-wrap: balance; }
+.nur-lesbar {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.musterkarte { padding: clamp(1.25rem, 2.25vw, 2rem); }
+.kartentitel {
+  display: flex;
+  align-items: center;
+  gap: 1.125rem;
+  border-bottom: 1px solid var(--linie);
+  margin-bottom: 1.25rem;
+  padding-bottom: 1.125rem;
+}
+.kartentitel .motiv { flex: none; width: 80px; aspect-ratio: 40 / 36; margin: 0; }
+.kartentitel h3 { font-size: clamp(1.5rem, 2vw, 1.875rem); }
+.musterkarte strong { display: block; color: var(--tinte); }
+.pruefliste li {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  column-gap: .75rem;
+}
+.pruefliste li + li { margin-top: .875rem; }
+.pruefliste .offen::before {
+  width: 14px;
+  height: 14px;
+  top: .38em;
+  background: #97472c;
+  clip-path: polygon(0 0, 25% 0, 25% 25%, 75% 25%, 75% 0, 100% 0, 100% 25%,
+    75% 25%, 75% 75%, 100% 75%, 100% 100%, 75% 100%, 75% 75%, 25% 75%,
+    25% 100%, 0 100%, 0 75%, 25% 75%, 25% 25%, 0 25%);
+}
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+caption { text-align: left; margin-bottom: .875rem; }
+th, td { text-align: right; padding: .625rem .5rem; }
+th:first-child { text-align: left; }
+thead { background: var(--tinte); color: var(--hell); }
+tbody th { font-weight: 400; }
+tbody tr + tr { border-top: 1px solid var(--linie); }
+td:last-child { color: var(--tinte); font-weight: bold; }
+.aktionen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem 2.5rem;
+  padding-block: clamp(2rem, 3vw, 3rem);
+}
+.aktionen .knopf { margin: 0; }
+.zurueck { color: var(--tinte); text-decoration: underline; text-underline-offset: .25em; }
+.zurueck:hover, .mail:hover { color: #805312; }
+address { margin-top: 1rem; font-style: normal; }
+
+footer { margin-top: auto; background: var(--nacht); color: #d6ddea; padding-block: 1.375rem; }
+.fuss {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .5rem 1.5rem;
   font-size: .9375rem;
 }
-.fuss .marke, .fuss h2 { font-size: 1.5rem; color: var(--hell); }
-.fuss .marke + p { margin-left: 2.7rem; }
-.fuss h2 { font-size: 1.25rem; }
-.fuss h2 + * { margin-top: .75rem; }
-address { font-style: normal; }
-footer address a { color: #f6c959; text-decoration: underline; text-underline-offset: 2px; }
+.fuss a { color: var(--hell); }
+.fuss a:hover { color: var(--gold); }
 
 @media (min-width: 64rem) {
   .nacht { min-height: 34.5rem; }
@@ -261,8 +357,7 @@ footer address a { color: #f6c959; text-decoration: underline; text-underline-of
   .breite { width: 88%; }
   .ablauf ol { grid-template-columns: 1fr 1fr; }
   .details, .abschluss { gap: 5%; }
-  .fuss { grid-template-columns: 1fr 1.4fr; gap: 2rem; }
-  .fuss section:last-child { grid-column: 1 / -1; }
+  .pruefliste li { display: block; }
 }
 @media (max-width: 51rem) {
   body { font-size: 1rem; }
@@ -276,19 +371,30 @@ footer address a { color: #f6c959; text-decoration: underline; text-underline-of
   h1 { font-size: clamp(2.375rem, 11.6vw, 4rem); }
   .intro p { font-size: 1.125rem; }
   .marke { font-size: clamp(1.125rem, 5vw, 1.65rem); gap: .24em; }
-  nav { gap: clamp(.75rem, 3.5vw, 1.5rem); font-size: clamp(.8125rem, 3.4vw, 1rem); }
+  nav { gap: clamp(.625rem, 3vw, 1.5rem); font-size: clamp(.8125rem, 3.4vw, 1rem); }
   nav a { padding-block: .75em; }
   .knopf { padding: .95em 1.3em 1.1em; }
   .bedingungen { font-size: .875rem; gap: .5em; }
-  .karten, .details, .abschluss, .ablauf ol, .fuss { grid-template-columns: 1fr; gap: 1.5rem; }
+  .karten, .details, .abschluss, .ablauf ol, .schritt, .rechtliches { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
   .karten { gap: 1rem; padding-top: 1.5rem; }
   .karten article { padding: 1.5rem; }
   .motiv { width: 5rem; margin-bottom: .75rem; }
-  .abschnitt, footer { padding-block: 2.5rem; }
+  .abschnitt { padding-block: 2.5rem; }
   .ablauf li { position: relative; padding-left: 3.5rem; }
   .ablauf li::before { position: absolute; top: 0; left: 0; }
   .ablauf ol { margin-block: 1.75rem; }
   .abschluss { gap: 2.5rem; }
+  .kartentitel { gap: .875rem; }
+  .kartentitel .motiv { width: 60px; }
+  .musterkarte .pflege li { padding-left: 1.625rem; }
+  .aktionen { justify-content: center; }
+  .fuss { flex-direction: column; }
+}
+@media (max-width: 30rem) {
+  .musterkarte { padding: 1rem; }
+  table { font-size: .875rem; }
+  th, td { padding: .625rem .375rem; }
+  th:first-child { width: 45%; }
 }
 @media (max-width: 23rem) {
   .kopf { justify-content: center; flex-direction: column; }
