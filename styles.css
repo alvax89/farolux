@@ -72,9 +72,6 @@ h2 + p, p + p { margin-top: 1rem; }
   0%, 23%, 85%, 100% { opacity: .1; }
   35%, 75% { opacity: 1; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .strahl, .licht { animation: none; transform: none; opacity: 1; }
-}
 
 /* Navigation und Einstieg */
 .kopf, .marke, nav, .bedingungen, .knopf {
