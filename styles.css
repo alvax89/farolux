@@ -214,7 +214,7 @@ h1 {
 }
 .ablauf li p { margin-top: .65rem; }
 .rahmen { color: var(--tinte); font-weight: 700; }
-.abschluss { grid-template-columns: 3fr 2fr; }
+.abschluss { grid-template-columns: 1fr; }
 #kontakt { scroll-margin-top: 2rem; }
 .mail {
   display: inline-block;
