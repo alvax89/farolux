@@ -1,0 +1,297 @@
+:root {
+  --nacht: #071731;
+  --tinte: #102744;
+  --text: #334459;
+  --papier: #f9f6ee;
+  --linie: #e4dccb;
+  --hell: #fff5dd;
+  --gold: #f6c361;
+  --serif: Georgia, "Times New Roman", serif;
+  --ecken: polygon(0 8px, 4px 8px, 4px 4px, 8px 4px, 8px 0,
+    calc(100% - 8px) 0, calc(100% - 8px) 4px, calc(100% - 4px) 4px,
+    calc(100% - 4px) 8px, 100% 8px, 100% calc(100% - 8px),
+    calc(100% - 4px) calc(100% - 8px), calc(100% - 4px) calc(100% - 4px),
+    calc(100% - 8px) calc(100% - 4px), calc(100% - 8px) 100%,
+    8px 100%, 8px calc(100% - 4px), 4px calc(100% - 4px),
+    4px calc(100% - 8px), 0 calc(100% - 8px));
+}
+* { box-sizing: border-box; }
+body, h1, h2, h3, p, ul, ol { margin: 0; }
+body {
+  background: var(--papier);
+  color: var(--text);
+  font: 1.0625rem/1.6 Arial, Helvetica, sans-serif;
+  overflow-wrap: anywhere;
+}
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 3px solid var(--gold); outline-offset: 5px; }
+.sprung { position: absolute; z-index: 3; left: 1rem; top: -10rem; padding: .5rem; }
+.sprung:focus { top: 1rem; background: var(--papier); }
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.12; }
+h2, h3 { color: var(--tinte); }
+h2 { font-size: clamp(2rem, 3vw, 2.875rem); letter-spacing: -.025em; }
+h3 { font-size: 1.45rem; line-height: 1.22; }
+h2 + p, p + p { margin-top: 1rem; }
+.breite { width: min(82%, 74rem); margin-inline: auto; }
+
+/* Nacht und Küste */
+.nacht {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--hell);
+  background: var(--nacht);
+  min-height: min(46.667vw, 51.334rem);
+}
+.panorama {
+  display: block;
+  position: absolute;
+  z-index: -1;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(100%, 110rem);
+  height: auto;
+  aspect-ratio: 480 / 224;
+  overflow: visible;
+}
+.strahl {
+  transform-box: view-box;
+  transform-origin: 377px 65px;
+  animation: leuchtfeuer 7s ease-in-out infinite;
+}
+.licht { animation: schaufenster 7s ease-in-out infinite; }
+@keyframes leuchtfeuer {
+  0%, 100% { transform: rotate(49deg); }
+  35%, 75% { transform: rotate(0deg); }
+}
+@keyframes schaufenster {
+  0%, 23%, 85%, 100% { opacity: .1; }
+  35%, 75% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .strahl, .licht { animation: none; transform: none; opacity: 1; }
+}
+
+/* Navigation und Einstieg */
+.kopf, .marke, nav, .bedingungen, .knopf {
+  display: flex;
+  align-items: center;
+}
+.kopf {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .5rem;
+  padding-top: clamp(1.25rem, 2vw, 2.25rem);
+}
+.marke {
+  width: fit-content;
+  gap: .35em;
+  font: 400 clamp(1.75rem, 2.45vw, 2.625rem)/1 var(--serif);
+  letter-spacing: .07em;
+}
+.marke img { width: 1.4em; height: auto; }
+nav { gap: clamp(1.5rem, 3vw, 3.25rem); color: #f7efdf; }
+nav a { padding-block: .5em; }
+nav a:hover, .marke:hover { color: var(--gold); }
+.intro {
+  padding-block: clamp(3rem, 4.5vw, 5rem) clamp(3.75rem, 4vw, 5rem);
+}
+h1 {
+  font-size: clamp(3rem, 5.25vw, 5.8rem);
+  letter-spacing: -.032em;
+  line-height: 1.075;
+  max-width: 7.1em;
+  text-wrap: balance;
+}
+.intro p {
+  margin-top: clamp(1.125rem, 1.55vw, 1.75rem);
+  max-width: 20.25em;
+  font-size: clamp(1.125rem, 1.5vw, 1.5rem);
+  line-height: 1.45;
+  color: #f7f3e8;
+}
+.knopf {
+  position: relative;
+  isolation: isolate;
+  width: fit-content;
+  max-width: 100%;
+  gap: 1em;
+  margin-top: clamp(1.5rem, 2vw, 2.25rem);
+  padding: .94em 1.55em 1.07em;
+  background: #ad6e27;
+  color: var(--nacht);
+  font-size: clamp(1.0625rem, 1.3vw, 1.3125rem);
+  font-weight: 700;
+  line-height: 1.25;
+  clip-path: var(--ecken);
+}
+.knopf::before, .knopf::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 4px;
+  background: #ffe29a;
+  clip-path: var(--ecken);
+}
+.knopf::after { inset: 3px 3px 6px; background: var(--gold); }
+.knopf:hover::after, .knopf:focus-visible::after { background: #ffd982; }
+.knopf:focus-visible { text-decoration: underline; text-underline-offset: .22em; }
+.knopf:active { transform: translateY(2px); }
+.knopf svg { flex: none; }
+.bedingungen {
+  margin-top: clamp(1rem, 1.35vw, 1.5rem);
+  color: #f4eddd;
+  font-size: clamp(.875rem, 1.08vw, 1.125rem);
+  line-height: 1.4;
+  flex-wrap: wrap;
+  gap: .62em;
+}
+.vorteil { display: inline-flex; align-items: center; gap: .45em; }
+.bedingungen svg { flex: none; width: 1.25em; height: 1.4em; }
+.punkt { color: var(--gold); }
+
+/* Leistungen */
+.karten {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 1.85vw, 2rem);
+  padding-top: clamp(2rem, 3.3vw, 3.75rem);
+}
+.karten article {
+  text-align: center;
+  background: #fbf8f1;
+  padding: 1.875rem clamp(1rem, 1.8vw, 2rem) 2rem;
+  border: 1px solid var(--linie);
+  border-radius: 8px;
+}
+.motiv { display: block; width: clamp(4.5rem, 6.1vw, 6rem); aspect-ratio: 1; margin: 0 auto 1rem; }
+.karten h2 { font-size: clamp(1.625rem, 2vw, 2rem); }
+.karten p { max-width: 32ch; margin: .75rem auto 0; line-height: 1.5; }
+.abschnitt { padding-block: clamp(3rem, 5vw, 5rem); }
+.details, .abschluss { display: grid; grid-template-columns: 2fr 3fr; gap: 8%; }
+.hinweis {
+  padding-left: 1rem;
+  margin-top: 1.5rem;
+  border-left: 3px solid #d5a248;
+  color: var(--tinte);
+}
+.pflege { list-style: none; padding: 0; }
+.pflege li { position: relative; padding-left: 2rem; }
+.pflege li + li { margin-top: 1.125rem; }
+.pflege li::before {
+  content: "";
+  position: absolute;
+  top: .48em;
+  left: 0;
+  width: 16px;
+  height: 12px;
+  background: #92631b;
+  clip-path: polygon(0 33%, 25% 33%, 25% 58%, 44% 58%, 44% 33%, 62% 33%, 62% 0, 100% 0, 100% 33%, 81% 33%, 81% 67%, 62% 67%, 62% 100%, 25% 100%, 25% 83%, 0 83%);
+}
+.ablauf { border-block: 1px solid var(--linie); }
+.ablauf ol {
+  margin-block: 2.25rem 1.875rem;
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem;
+  counter-reset: schritt;
+}
+.ablauf li { counter-increment: schritt; }
+.ablauf li::before {
+  content: counter(schritt);
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-bottom: 1rem;
+  background: var(--tinte);
+  color: var(--gold);
+  font: bold 1.35rem var(--serif);
+  clip-path: var(--ecken);
+}
+.ablauf li p { margin-top: .65rem; }
+.rahmen { color: var(--tinte); font-weight: 700; }
+.abschluss { grid-template-columns: 3fr 2fr; }
+#kontakt { scroll-margin-top: 2rem; }
+.mail {
+  display: inline-block;
+  color: var(--tinte);
+  font-weight: 700;
+  border-bottom: 3px solid var(--gold);
+}
+footer { background: var(--nacht); color: #d6ddea; padding-block: 3.25rem; }
+.fuss {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr 2fr;
+  gap: 5%;
+  font-size: .9375rem;
+}
+.fuss .marke, .fuss h2 { font-size: 1.5rem; color: var(--hell); }
+.fuss .marke + p { margin-left: 2.7rem; }
+.fuss h2 { font-size: 1.25rem; }
+.fuss h2 + * { margin-top: .75rem; }
+address { font-style: normal; }
+
+@media (min-width: 64rem) {
+  .nacht { min-height: 34.5rem; }
+  /* Platz über dem Lichtkegel lassen, auch beim höchsten Schwenk. */
+  .panorama { width: min(100%, 70rem); transform: translateX(-45%); }
+  .kopf { padding-top: 1.25rem; }
+  .intro { padding-block: 3rem 2.5rem; }
+  h1 { font-size: clamp(2.875rem, 4.1vw, 3.75rem); max-width: 10.2em; }
+  .intro p { max-width: 24em; font-size: 1.25rem; margin-top: 1rem; }
+  .knopf {
+    margin-top: 1.5rem;
+    padding: 1em 2em 1.15em;
+    font-size: 1.375rem;
+    background: #95581e;
+  }
+  .knopf::after { inset: 4px 4px 8px; background: #f6bc4f; }
+  .bedingungen { margin-top: 1.25rem; font-size: 1rem; }
+  .karten { padding-top: 2rem; }
+  .karten article { padding-block: 1.5rem; }
+  /* 40 × 36 SVG-Einheiten, je 3 CSS-Pixel. */
+  .motiv { width: 120px; aspect-ratio: 40 / 36; margin-bottom: .875rem; }
+}
+@media (max-width: 68rem) {
+  .breite { width: 88%; }
+  .ablauf ol { grid-template-columns: 1fr 1fr; }
+  .details, .abschluss { gap: 5%; }
+  .fuss { grid-template-columns: 1fr 1.4fr; gap: 2rem; }
+  .fuss section:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 51rem) {
+  body { font-size: 1rem; }
+  .breite { width: min(88%, 35rem); }
+  .panorama {
+    left: 50%;
+    transform: translateX(-70%);
+    width: min(196%, 69rem);
+  }
+  .intro { padding-block: 2.5rem min(91.5vw, 32.25rem); }
+  h1 { font-size: clamp(2.375rem, 11.6vw, 4rem); }
+  .intro p { font-size: 1.125rem; }
+  .marke { font-size: clamp(1.125rem, 5vw, 1.65rem); gap: .24em; }
+  nav { gap: clamp(.75rem, 3.5vw, 1.5rem); font-size: clamp(.8125rem, 3.4vw, 1rem); }
+  nav a { padding-block: .75em; }
+  .knopf { padding: .95em 1.3em 1.1em; }
+  .bedingungen { font-size: .875rem; gap: .5em; }
+  .karten, .details, .abschluss, .ablauf ol, .fuss { grid-template-columns: 1fr; gap: 1.5rem; }
+  .karten { gap: 1rem; padding-top: 1.5rem; }
+  .karten article { padding: 1.5rem; }
+  .motiv { width: 5rem; margin-bottom: .75rem; }
+  .abschnitt, footer { padding-block: 2.5rem; }
+  .ablauf li { position: relative; padding-left: 3.5rem; }
+  .ablauf li::before { position: absolute; top: 0; left: 0; }
+  .ablauf ol { margin-block: 1.75rem; }
+  .abschluss { gap: 2.5rem; }
+}
+@media (max-width: 23rem) {
+  .kopf { justify-content: center; flex-direction: column; }
+  nav { gap: 1.5rem; }
+  .intro { padding-top: 1.75rem; }
+  .bedingungen { font-size: .8rem; }
+}
