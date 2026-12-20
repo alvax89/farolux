@@ -234,6 +234,7 @@ footer { background: var(--nacht); color: #d6ddea; padding-block: 3.25rem; }
 .fuss h2 { font-size: 1.25rem; }
 .fuss h2 + * { margin-top: .75rem; }
 address { font-style: normal; }
+footer address a { color: #f6c959; text-decoration: underline; text-underline-offset: 2px; }
 
 @media (min-width: 64rem) {
   .nacht { min-height: 34.5rem; }
