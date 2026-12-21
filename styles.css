@@ -385,7 +385,7 @@ footer { margin-top: auto; background: var(--nacht); color: #d6ddea; padding-blo
   .kartentitel .motiv { width: 60px; }
   .musterkarte .pflege li { padding-left: 1.625rem; }
   .aktionen { justify-content: center; }
-  .fuss { flex-direction: column; }
+  .fuss { flex-direction: column; text-align: center; }
 }
 @media (max-width: 30rem) {
   .musterkarte { padding: 1rem; }
